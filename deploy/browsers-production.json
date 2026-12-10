@@ -1,9 +1,9 @@
 {
   "chrome": {
-    "default": "159.0",
+    "default": "160.0",
     "versions": {
-      "159.0": {
-        "image": "qaguru/webdriver-chrome:159",
+      "160.0": {
+        "image": "qaguru/webdriver-chrome:160",
         "port": "4444",
         "path": "/",
         "tmpfs": {
@@ -12,8 +12,8 @@
         "shmSize": 2147483648,
         "env": ["ENABLE_VIDEO=true"]
       },
-      "158.0": {
-        "image": "qaguru/webdriver-chrome:158",
+      "159.0": {
+        "image": "qaguru/webdriver-chrome:159",
         "port": "4444",
         "path": "/",
         "tmpfs": {
