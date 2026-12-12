@@ -27,7 +27,7 @@
 | Hub logs | `https://selenoid.qa.guru/logs/{sessionId}` (WebSocket; публично — демо-стенд) |
 | Hub error | `https://selenoid.qa.guru/error` (auth; invalid session JSON) |
 | Hub VNC | `https://selenoid.qa.guru/vnc/{sessionId}` (WebSocket; публично — демо-стенд) |
-| Hub DevTools CDP | `https://selenoid.qa.guru/devtools/{sessionId}/page` (WebSocket; публично — демо-стенд) |
+| Hub DevTools CDP | `https://selenoid.qa.guru/devtools/{sessionId}/page` (WebSocket; публично — демо-стенд; мёртвая сессия → upgrade + clean close 1000, как у `/vnc/`, с hub v3.0.19) |
 | Hub version | `https://selenoid.qa.guru/wd/hub/status` (auth) → `Selenoid v3.0.16 built at …` |
 | Video | `https://selenoid.qa.guru/video/` |
 
