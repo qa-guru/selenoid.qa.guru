@@ -188,7 +188,7 @@ fi
 echo "OK  /wd/hub with auth (ready)"
 
 # /status.version is selenoid-ui build stamp; hub revision lives in W3C /wd/hub/status.
-EXPECTED_HUB_VERSION="${EXPECTED_HUB_VERSION:-${SELENOID_VERSION:-v3.0.15}}"
+EXPECTED_HUB_VERSION="${EXPECTED_HUB_VERSION:-${SELENOID_VERSION:-v3.0.19}}"
 EXPECTED_HUB_VERSION="${EXPECTED_HUB_VERSION#v}"
 hub_msg="$(jq -r '.value.message // empty' <<<"$wd_json")"
 if [[ "$hub_msg" == *"Selenoid v${EXPECTED_HUB_VERSION}"* ]]; then
@@ -279,12 +279,12 @@ else
   exit 1
 fi
 
-echo "=== GET $BASE_URL/logs/unknown-session without auth (expect 401) ==="
+echo "=== GET $BASE_URL/logs/unknown-session without auth (expect 400 — public demo-stand session artifact) ==="
 logs_no_auth="$(curl_http_code "$BASE_URL/logs/unknown-session")"
-if [[ "$logs_no_auth" == "401" ]]; then
-  echo "OK  /logs/ requires auth (HTTP 401)"
+if [[ "$logs_no_auth" == "400" ]]; then
+  echo "OK  /logs/ public, proxied to hub (HTTP 400)"
 else
-  echo "FAIL /logs/ should require auth (HTTP $logs_no_auth)" >&2
+  echo "FAIL /logs/ should be public and proxied to hub (HTTP $logs_no_auth, want 400)" >&2
   exit 1
 fi
 
@@ -317,12 +317,12 @@ else
   exit 1
 fi
 
-echo "=== GET $BASE_URL/vnc/unknown-session without auth (expect 401) ==="
+echo "=== GET $BASE_URL/vnc/unknown-session without auth (expect 400 — public demo-stand session artifact) ==="
 vnc_no_auth="$(curl_http_code "$BASE_URL/vnc/unknown-session")"
-if [[ "$vnc_no_auth" == "401" ]]; then
-  echo "OK  /vnc/ requires auth (HTTP 401)"
+if [[ "$vnc_no_auth" == "400" ]]; then
+  echo "OK  /vnc/ public, proxied to hub (HTTP 400)"
 else
-  echo "FAIL /vnc/ should require auth (HTTP $vnc_no_auth)" >&2
+  echo "FAIL /vnc/ should be public and proxied to hub (HTTP $vnc_no_auth, want 400)" >&2
   exit 1
 fi
 
