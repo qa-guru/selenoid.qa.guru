@@ -6,7 +6,7 @@
 |------|------------------|
 | `/` (UI) | `https://selenoid.qa.guru` — публичный, guest hubAuth; другую учётку на new-session вручную |
 | `/wd/hub` | `https://selenoid.qa.guru/wd/hub` |
-| `/playwright/` | Create Session в UI или `wss://selenoid.qa.guru/playwright/playwright-chromium/1.62.1?accessKey=<user>%3A<password>&enableVNC=true&enableVideo=true` |
+| `/playwright/` | Create Session в UI или `wss://selenoid.qa.guru/playwright/playwright-chromium/1.66.0?accessKey=<user>%3A<password>&enableVNC=true&enableVideo=true` |
 | `/status` | UI-shaped JSON (`.state`, `.version` = **selenoid-ui** stamp) |
 | `/hub/status` | raw hub capacity (total/used/browsers; без `.version`) |
 | `/wd/hub/status` | W3C hub status — **версия hub** в `.value.message` (basic auth) |
@@ -19,8 +19,14 @@
 | Назначение | URL |
 |------------|-----|
 | Selenium | `https://selenoid.qa.guru/wd/hub` |
-| Playwright (public) | `wss://selenoid.qa.guru/playwright/playwright-chromium/1.62.1?accessKey=<SELENOID_PUBLIC_USER>%3A<SELENOID_PUBLIC_PASSWORD>&enableVNC=true&enableVideo=true` |
-| Playwright (students) | `wss://selenoid.qa.guru/playwright/playwright-chromium/1.62.1?accessKey=user1:1234&enableVNC=true&enableVideo=true` |
+| Playwright (public) | `wss://selenoid.qa.guru/playwright/playwright-chromium/1.66.0?accessKey=<SELENOID_PUBLIC_USER>%3A<SELENOID_PUBLIC_PASSWORD>&enableVNC=true&enableVideo=true` |
+| Playwright (students) | `wss://selenoid.qa.guru/playwright/playwright-chromium/1.66.0?accessKey=user1:1234&enableVNC=true&enableVideo=true` |
+
+**Версия в пути — это minor твоего playwright-клиента** (`1.66.0` в примере — текущий default каталога).
+Протокол требует exact minor match: клиент 1.65.x не подключится к 1.66.0 и наоборот (400 `Requested
+Playwright environment is not available`). Доступные версии: UI Create Session или
+`curl -s https://selenoid.qa.guru/hub/status | jq '.browsers["playwright-chromium"] | keys'`.
+Если твой minor свежее каталожного — каталог догонит при ближайшей ротации; если старее — обнови клиент.
 | UI | `https://selenoid.qa.guru/` — публичный (guest в пропертях UI) |
 | Status (UI) | `https://selenoid.qa.guru/status` — `.version` = UI, не hub |
 | Hub status | `https://selenoid.qa.guru/hub/status` |
@@ -58,7 +64,7 @@ WebDriver — Basic Auth через `/etc/nginx/selenoid.htpasswd` (всех п�
 export SELENOID_URL=https://selenoid.qa.guru/wd/hub
 export SELENOID_PUBLIC_USER=qa_engineer
 export SELENOID_PUBLIC_PASSWORD='…'   # из vault / GitHub Environment secret, не из git
-export PW_TEST_CONNECT_WS_ENDPOINT="wss://selenoid.qa.guru/playwright/playwright-chromium/1.62.1?accessKey=${SELENOID_PUBLIC_USER}%3A${SELENOID_PUBLIC_PASSWORD}&enableVNC=true&enableVideo=true"
+export PW_TEST_CONNECT_WS_ENDPOINT="wss://selenoid.qa.guru/playwright/playwright-chromium/1.66.0?accessKey=${SELENOID_PUBLIC_USER}%3A${SELENOID_PUBLIC_PASSWORD}&enableVNC=true&enableVideo=true"
 export SELENOID_HOST=selenoid.qa.guru
 ```
 
