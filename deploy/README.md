@@ -134,6 +134,12 @@ BROWSERS_ONLY=1 PULL_BROWSERS=always \
 
 Обычный путь — GHA (`push` JSON или dispatch без тегов). Не вызывать полный `deploy.sh` / `systemctl restart selenoid-hub` ради каталога.
 
+**Playwright-compat якорь:** `playwright-chromium` держит `1.64.1` вне ротации — это единственный
+minor, который говорит pinned Go-клиент `playwright-go` в qa-guru/selenoid-tests (`go.mod` v0.6401.0;
+протокол требует exact minor match, свежее 1.65/1.66 клиента ещё нет). Prod deploy-smoke ходит именно
+на него. При ротации playwright **не удалять** `1.64.1`, пока `go.mod` клиент не поднимется до minor,
+который есть в каталоге, — иначе deploy-smoke падает с «Requested Playwright environment is not available».
+
 ### Обновление стека (hub/UI релиз)
 
 ```bash
